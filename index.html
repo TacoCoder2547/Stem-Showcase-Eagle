@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eagle Rage Mode</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with buttons -->
+        <div class="header">
+            <button class="btn blink-btn" id="blinkBtn">Blink</button>
+            <button class="btn chomp-btn" id="chompBtn">Chomp</button>
+            <button class="btn flap-btn" id="flapBtn">Flap</button>
+            <button class="btn rage-btn" id="rageBtn">Rage Mode</button>
+        </div>
+
+        <!-- Rage Meter -->
+        <div class="rage-meter-container">
+            <div class="meter-label">Rage Meter</div>
+            <div class="rage-meter">
+                <div class="rage-fill" id="rageFill"></div>
+            </div>
+        </div>
+
+        <!-- Eagle Display -->
+        <div class="eagle-container" id="eagleContainer">
+            <img id="eagleImage" src="eaglewigs.png" alt="Eagle">
+        </div>
+    </div>
+
+    <!-- Audio elements -->
+    <audio id="snapSound" src="snap.mp3" preload="auto"></audio>
+    <audio id="screechSound" src="screech.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

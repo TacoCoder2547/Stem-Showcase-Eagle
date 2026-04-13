@@ -1,0 +1,240 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000000;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+    max-width: 600px;
+    width: 90%;
+}
+
+/* Button Styles */
+.header {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.blink-btn {
+    background-color: #00ff00;
+    color: white;
+    border: 2px solid #00cc00;
+}
+
+.blink-btn:hover {
+    background-color: #00cc00;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,255,0,0.3);
+}
+
+.chomp-btn {
+    background-color: #ffcc00;
+    color: #333;
+    border: 2px solid #ffaa00;
+}
+
+.chomp-btn:hover {
+    background-color: #ffaa00;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(255,204,0,0.3);
+}
+
+.rage-btn {
+    background-color: #555555;
+    color: white;
+    border: 2px solid #777777;
+}
+
+.rage-btn:hover {
+    background-color: #666666;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(100,100,100,0.3);
+}
+
+/* Rage Mode Active State */
+.rage-btn.active {
+    background-color: #ff0000;
+    border-color: #cc0000;
+    color: white;
+    animation: pulse 1s infinite;
+    box-shadow: 0 0 20px #ff0000;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Rage Meter Styles */
+.rage-meter-container {
+    margin-bottom: 40px;
+}
+
+.meter-label {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #ff0000;
+    font-weight: bold;
+    text-shadow: 0 0 10px #ff0000;
+}
+
+.rage-meter {
+    width: 100%;
+    height: 20px;
+    background-color: #333;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #555;
+    position: relative;
+}
+
+.rage-fill {
+    width: 0%;
+    height: 100%;
+    background-color: #ff0000;
+    transition: width 0.5s ease;
+    box-shadow: 0 0 15px #ff0000;
+    position: relative;
+}
+
+/* Pulse effect when above 80% */
+.rage-fill.pulse {
+    animation: meterPulse 1s infinite;
+}
+
+@keyframes meterPulse {
+    0% { box-shadow: 0 0 15px #ff0000; }
+    50% { box-shadow: 0 0 30px #ff0000; }
+    100% { box-shadow: 0 0 15px #ff0000; }
+}
+
+/* Flicker effect when full */
+.rage-fill.flicker {
+    animation: meterFlicker 0.1s infinite;
+}
+
+@keyframes meterFlicker {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* Eagle Container */
+.eagle-container {
+    position: relative;
+    display: inline-block;
+    margin: 20px auto;
+}
+
+#eagleImage {
+    width: 400px;
+    height: 400px;
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.5));
+    transition: all 0.3s ease;
+}
+
+/* Enhanced Rage Mode styling */
+.rage-mode-active #eagleImage {
+    animation: screenShake 0.5s ease-in-out;
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.5)) brightness(1.2) contrast(1.2);
+}
+
+@keyframes screenShake {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-5px, 5px); }
+    50% { transform: translate(5px, -5px); }
+    75% { transform: translate(-5px, -5px); }
+    100% { transform: translate(0, 0); }
+}
+
+/* Animation Classes */
+.blink-animation {
+    animation: blinkHead 0.5s ease-in-out;
+}
+
+@keyframes blinkHead {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(-5deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+}
+
+.chomp-animation .beak {
+    animation: chompBeak 0.3s ease-in-out;
+}
+
+@keyframes chompBeak {
+    0% { transform: scaleY(1); }
+    50% { transform: scaleY(0.3); }
+    100% { transform: scaleY(1); }
+}
+
+/* Enhanced shake animation for rage mode */
+.shake {
+    animation: enhancedShake 0.1s infinite;
+}
+
+@keyframes enhancedShake {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(-8px, 8px) rotate(-3deg); }
+    50% { transform: translate(8px, -8px) rotate(3deg); }
+    75% { transform: translate(-8px, -8px) rotate(-3deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.rage-mode-active {
+    animation: screenShake 0.5s ease-in-out;
+}
+
+@keyframes screenShake {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-5px, 5px); }
+    50% { transform: translate(5px, -5px); }
+    75% { transform: translate(-5px, -5px); }
+    100% { transform: translate(0, 0); }
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .eagle-svg {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .btn {
+        padding: 12px 24px;
+        font-size: 16px;
+    }
+    
+    .header {
+        gap: 15px;
+    }
+}
